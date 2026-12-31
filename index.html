@@ -36,7 +36,66 @@ button:hover{transform:translateY(-2px);box-shadow:0 12px 42px #b17be677}
  .letter{position:absolute;left:7%;width:86%;height:112%;bottom:5%;background:#fffaf4;color:#4a3559;padding:25px 22px;text-align:center;transition:transform 1s ease,bottom 1s ease,opacity .35s;box-shadow:0 3px 18px #39204c33;overflow:auto;opacity:0;visibility:hidden;pointer-events:none}
 .letter h2{font-size:26px;font-weight:400;margin:4px 0 14px;color:#875b9e}
 .letter p{font-size:15px;line-height:1.9;margin:0}
-.flap{position:absolute;inset:0;background:linear-gradient(145deg,#e9c8e5,#c39bd1);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .8s;z-index:4}.pocket{position:absolute;inset:0;background:linear-gradient(30deg,#a94350,#d98b91);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:3}
+ .close-letter{
+display:none;
+margin:18px auto 0;
+background:linear-gradient(135deg,#a94350,#d98b91);
+color:#fff8f4;
+border:1px solid #f4c7c6;
+box-shadow:0 8px 25px #a9435044
+}
+.envelope.open~.hint,
+.envelope.open~#backBtn{
+display:none
+}
+.envelope.open~#closeLetterBtn{
+display:inline-block
+}
+.letter{
+border:1px solid #e8c7bd;
+border-radius:5px;
+background:linear-gradient(145deg,#fffaf5,#fff0ec 55%,#fff8f1)
+}
+.letter::before,.letter::after{
+position:absolute;
+z-index:0;
+color:#c77b83;
+font-size:25px;
+opacity:.72;
+pointer-events:none
+}
+.letter::before{
+content:'✿  ❀';
+top:9px;
+left:12px
+}
+.letter::after{
+content:'❀  ✿';
+right:12px;
+bottom:8px
+}
+.letter h2,.letter p,.portrait-frame{
+position:relative;
+z-index:1
+}
+body::after{
+content:"";
+position:fixed;
+inset:-100px;
+z-index:1;
+pointer-events:none;
+background-image:
+radial-gradient(2px 2px at 20px 30px,#fff9 50%,transparent 60%),
+radial-gradient(2px 2px at 140px 80px,#ffe9f4cc 50%,transparent 60%),
+radial-gradient(3px 3px at 90px 160px,#fff8 50%,transparent 60%);
+background-size:260px 260px;
+animation:snowfall 18s linear infinite
+}
+@keyframes snowfall{
+from{transform:translateY(-30px)}
+to{transform:translateY(260px)}
+ }
+ .flap{position:absolute;inset:0;background:linear-gradient(145deg,#e9c8e5,#c39bd1);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .8s;z-index:4}.pocket{position:absolute;inset:0;background:linear-gradient(30deg,#a94350,#d98b91);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:3}
 .seal{position:absolute;z-index:5;left:50%;top:48%;transform:translate(-50%,-50%);width:47px;height:47px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd7e9,#b84f91 70%);display:grid;place-items:center;color:#fff;font-size:22px;box-shadow:0 3px 12px #66305c66;transition:opacity .4s}
 .envelope::before,.envelope::after{
 content:"✿ ❀ ✿";
@@ -163,11 +222,18 @@ footer{position:fixed;bottom:13px;left:0;right:0;text-align:center;color:#84799e
    <div class="flap"></div><div class="pocket"></div><div class="seal">✦</div>
   </div>
   <p class="hint" style="margin-top:30px">برای باز کردن پاکت، لمسش کن</p>
+  <button class="close-letter" id="closeLetterBtn" type="button">
+برای بازگشت بمال ✿
+  </button>
   <button class="back" id="backBtn">بازگشت به کهکشان</button>
  </div>
 </section>
 <footer>MADE OF STARDUST · FOR KIANA</footer>
-<script>
+document.getElementById('closeLetterBtn').addEventListener('click',e=>{
+e.stopPropagation();
+env.classList.remove('open')
+});
+ <script>
 const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let w,h,stars=[],rot=0;
 function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';stars=Array.from({length:Math.min(220,Math.floor(innerWidth/3))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.25,a:Math.random()*.7+.2,p:Math.random()*6}))}
 function draw(t){ctx.clearRect(0,0,w,h);for(const s of stars){let a=s.a*(.65+.35*Math.sin(t*.001+s.p));ctx.fillStyle=`rgba(255,238,255,${a})`;ctx.beginPath();ctx.arc(s.x,s.y,s.r*devicePixelRatio,0,Math.PI*2);ctx.fill()}requestAnimationFrame(draw)}
