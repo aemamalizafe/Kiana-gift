@@ -39,7 +39,7 @@ button:hover{transform:translateY(-2px);box-shadow:0 12px 42px #b17be677}
 .flap{position:absolute;inset:0;background:linear-gradient(145deg,#e9c8e5,#c39bd1);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .8s;z-index:4}
 .pocket{position:absolute;inset:0;background:linear-gradient(30deg,#d6b4dc,#f1d6eb);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:3}
 .seal{position:absolute;z-index:5;left:50%;top:48%;transform:translate(-50%,-50%);width:47px;height:47px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd7e9,#b84f91 70%);display:grid;place-items:center;color:#fff;font-size:22px;box-shadow:0 3px 12px #66305c66;transition:opacity .4s}
-.envelope.open .flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .flap{transform:rotateX(180deg);z-index:1} .envelope.open .pocket{z-index:2}
 .envelope.open .letter{
 transform:translateY(-165px);
 bottom:5%;
@@ -117,7 +117,7 @@ footer{position:fixed;bottom:13px;left:0;right:0;text-align:center;color:#84799e
 <br><br>
 <span style="color:#a36da8">از طرف راب رابی 🌹</span>
 </p> 
-    <article>
+   </article>article>
    <div class="flap"></div><div class="pocket"></div><div class="seal">✦</div>
   </div>
   <p class="hint" style="margin-top:30px">برای باز کردن پاکت، لمسش کن</p>
