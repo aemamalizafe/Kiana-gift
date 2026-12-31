@@ -41,21 +41,43 @@ button:hover{transform:translateY(-2px);box-shadow:0 12px 42px #b17be677}
 .envelope.open .flap{transform:rotateX(180deg);z-index:1}
 .envelope.open .pocket{z-index:2}
 .envelope.open .letter{
-transform:translateY(-165px);
-bottom:5%;
+transform:translateY(-95px);
+top:0;
+bottom:auto;
 height:auto;
-max-height:75svh;
+max-height:calc(100svh - 150px);
 overflow-y:auto;
-z-index:6
+box-sizing:border-box;
+z-index:10
 }
-.envelope.open .seal{opacity:0}
+
+.envelope.open .env-back,
+.envelope.open .flap,
+.envelope.open .pocket,
+.envelope.open .seal{
+opacity:0;
+visibility:hidden;
+pointer-events:none
+}
+
+.envelope.open .portrait-frame{
+display:block;
+visibility:visible;
+opacity:1
+}
+
+.envelope.open .portrait{
+display:block;
+visibility:visible;
+opacity:1
+}
 .back{margin-top:30px;background:transparent;color:#f5dfff;border-color:#d9baff77;box-shadow:none}
 footer{position:fixed;bottom:13px;left:0;right:0;text-align:center;color:#84799e;font:10px Arial,sans-serif;letter-spacing:.12em;z-index:1}
 @keyframes float{50%{transform:translateY(-9px) rotate(3deg)}}
 @keyframes twinkle{to{opacity:.25;transform:scale(.55)}}
 @media(max-height:650px){.panel{padding-top:12px}.orbit-wrap{width:min(62vw,260px);margin-bottom:12px}.sub{margin-bottom:12px}}
 
-.portrait-frame{width:min(190px,82%);margin:0 auto 16px;padding:8px 8px 22px;background:#fff;box-shadow:0 5px 20px #5b3b6b33;transform:rotate(-2deg)}
+.portrait-frame{width:min(190px,82%);margin:0 auto 16px;padding:8px 8px 22px;background:#fff;box-shadow:0 5px 20px #5b3b6b33;transform:rotate(-2deg);box-sizing:border-box}
 .portrait{display:block;width:100%;height:150px;object-fit:cover;object-position:center 35%;filter:saturate(.92)}
 .portrait-caption{display:block;color:#80648c;font:italic 11px Georgia,serif;margin-top:8px}
 .letter{padding-top:17px}
