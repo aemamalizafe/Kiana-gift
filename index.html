@@ -229,10 +229,6 @@ footer{position:fixed;bottom:13px;left:0;right:0;text-align:center;color:#84799e
  </div>
 </section>
 <footer>MADE OF STARDUST · FOR KIANA</footer>
-document.getElementById('closeLetterBtn').addEventListener('click',e=>{
-e.stopPropagation();
-env.classList.remove('open')
-});
  <script>
 const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let w,h,stars=[],rot=0;
 function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';stars=Array.from({length:Math.min(220,Math.floor(innerWidth/3))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.25,a:Math.random()*.7+.2,p:Math.random()*6}))}
@@ -244,7 +240,11 @@ const intro=document.getElementById('intro'),stage=document.getElementById('lett
 document.getElementById('openBtn').onclick=()=>{intro.style.display='none';stage.classList.add('show');scrollTo(0,0)};
 document.getElementById('backBtn').onclick=()=>{stage.classList.remove('show');intro.style.display='flex';document.getElementById('envelope').classList.remove('open')};
 const env=document.getElementById('envelope');function toggle(){env.classList.toggle('open')}env.addEventListener('click',toggle);env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
-</script>
+document.getElementById('closeLetterBtn').addEventListener('click',e=>{
+e.stopPropagation();
+env.classList.remove('open');
+});
+ </script>
 
 <script>
 (function(){
