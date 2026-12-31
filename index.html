@@ -33,12 +33,29 @@ button:hover{transform:translateY(-2px);box-shadow:0 12px 42px #b17be677}
 .envelope-stage.show{display:flex}
 .envelope{width:min(440px,88vw);height:275px;position:relative;perspective:1000px;cursor:pointer;filter:drop-shadow(0 20px 45px #0009)}
 .env-back{position:absolute;inset:0;background:linear-gradient(145deg,#d98b91,#a94350);border-radius:8px}
-.letter{position:absolute;left:7%;width:86%;height:112%;bottom:5%;background:#fffaf4;color:#4a3559;padding:25px 22px;text-align:center;transition:transform 1s ease,bottom 1s ease;box-shadow:0 3px 18px #39204c33;overflow:auto}
+ .letter{position:absolute;left:7%;width:86%;height:112%;bottom:5%;background:#fffaf4;color:#4a3559;padding:25px 22px;text-align:center;transition:transform 1s ease,bottom 1s ease,opacity .35s;box-shadow:0 3px 18px #39204c33;overflow:auto;opacity:0;visibility:hidden;pointer-events:none}
 .letter h2{font-size:26px;font-weight:400;margin:4px 0 14px;color:#875b9e}
 .letter p{font-size:15px;line-height:1.9;margin:0}
 .flap{position:absolute;inset:0;background:linear-gradient(145deg,#e9c8e5,#c39bd1);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .8s;z-index:4}.pocket{position:absolute;inset:0;background:linear-gradient(30deg,#a94350,#d98b91);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:3}
 .seal{position:absolute;z-index:5;left:50%;top:48%;transform:translate(-50%,-50%);width:47px;height:47px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd7e9,#b84f91 70%);display:grid;place-items:center;color:#fff;font-size:22px;box-shadow:0 3px 12px #66305c66;transition:opacity .4s}
-.envelope.open .flap{transform:rotateX(180deg);z-index:1}
+.envelope::before,.envelope::after{
+content:"✿ ❀ ✿";
+position:absolute;
+bottom:14px;
+z-index:6;
+color:#ffe8d8;
+font-size:23px;
+letter-spacing:3px;
+text-shadow:0 2px 5px #702b3b88;
+pointer-events:none
+}
+.envelope::before{left:14px;transform:rotate(-12deg)}
+.envelope::after{right:14px;transform:rotate(12deg)}
+.envelope.open::before,.envelope.open::after{
+opacity:0;
+visibility:hidden
+}
+ .envelope.open .flap{transform:rotateX(180deg);z-index:1}
 .envelope.open .pocket{z-index:2}
 .envelope.open .letter{
 transform:translateY(-95px);
@@ -48,7 +65,10 @@ height:auto;
 max-height:calc(100svh - 150px);
 overflow-y:auto;
 box-sizing:border-box;
-z-index:10
+opacity:1;
+visibility:visible;
+pointer-events:auto;
+ z-index:10
 }
 
 .envelope.open .env-back,
